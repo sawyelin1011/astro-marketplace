@@ -1,6 +1,7 @@
-import { createDatabase } from '../../lib/database/adapter'
-import { requireAuth, requireStoreAccess } from '../../lib/auth/jwt'
-import type { Product, ProductType } from '../../../types'
+import { createDatabase } from '../lib/database/adapter'
+import { requireAuth, requireStoreAccess } from '../lib/auth/jwt'
+import { hashPassword } from '../lib/auth/password'
+import type { Product, ProductType } from '../../types'
 
 export default defineEventHandler(async (event) => {
   const user = requireAuth(event)
@@ -61,11 +62,11 @@ export default defineEventHandler(async (event) => {
     let targetStoreId = storeId
     if (user.role !== 'admin') {
       targetStoreId = user.storeId
-    } else if (targetStoreId) {
+    } else if (storeId) {
       // Validate store exists
       const store = await db
         .prepare('SELECT id FROM stores WHERE id = ?')
-        .bind(targetStoreId)
+        .bind(storeId)
         .first()
 
       if (!store) {
@@ -76,7 +77,7 @@ export default defineEventHandler(async (event) => {
       }
     }
 
-    // Check if slug already exists in the store
+    // Check if slug already exists in store
     const existingProduct = await db
       .prepare('SELECT id FROM products WHERE slug = ? AND store_id = ?')
       .bind(slug, targetStoreId)
@@ -118,7 +119,7 @@ export default defineEventHandler(async (event) => {
           slug, title, description, price_cents, stock, image_url, allow_direct_purchase,
           type, meta, file_url, file_size, download_limit, activation_codes,
           game_account_data, coin_amount, gsm_service_data, is_featured, tags, store_id
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `)
       .bind(
         slug,

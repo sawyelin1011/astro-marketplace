@@ -1,7 +1,7 @@
-import { createDatabase } from '../../lib/database/adapter'
-import { requireAuth, requireStoreAccess } from '../../lib/auth/jwt'
-import { getPluginManager } from '../../lib/plugins/manager'
-import type { Order, OrderStatus, PaginatedResponse } from '../../../types'
+import { createDatabase } from '../lib/database/adapter'
+import { requireAuth, requireStoreAccess } from '../lib/auth/jwt'
+import { getPluginManager } from '../lib/plugins/manager'
+import type { Order, OrderStatus, PaginatedResponse } from '../../types'
 
 export default defineEventHandler(async (event) => {
   const user = requireAuth(event)
@@ -30,6 +30,7 @@ export default defineEventHandler(async (event) => {
       whereClause += ' AND o.store_id = ?'
       params.push(user.storeId)
     } else if (storeId) {
+      // Admin filtering by store
       whereClause += ' AND o.store_id = ?'
       params.push(storeId)
     }

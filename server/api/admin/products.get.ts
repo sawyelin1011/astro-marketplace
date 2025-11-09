@@ -1,6 +1,6 @@
-import { createDatabase } from '../../lib/database/adapter'
-import { requireAuth, requireStoreAccess } from '../../lib/auth/jwt'
-import type { Product, ProductType, PaginatedResponse } from '../../../types'
+import { createDatabase } from '../lib/database/adapter'
+import { requireAuth, requireStoreAccess } from '../lib/auth/jwt'
+import type { Product, ProductType, PaginatedResponse } from '../../types
 
 export default defineEventHandler(async (event) => {
   const user = requireAuth(event)
@@ -68,7 +68,7 @@ export default defineEventHandler(async (event) => {
         SELECT 
           p.*,
           s.name as store_name,
-          GROUP_CONCAT(c.name) as categories
+          GROUP_CONCAT(c.name, ', ') as categories
         FROM products p
         LEFT JOIN stores s ON p.store_id = s.id
         LEFT JOIN product_categories pc ON p.id = pc.product_id

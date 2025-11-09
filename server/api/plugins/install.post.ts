@@ -1,7 +1,7 @@
-import { createDatabase } from '../../lib/database/adapter'
-import { requireRole } from '../../lib/auth/jwt'
-import { getPluginManager } from '../../lib/plugins/manager'
-import type { ApiResponse, Plugin } from '../../../types'
+import { createDatabase } from '../lib/database/adapter'
+import { requireRole } from '../lib/auth/jwt'
+import { getPluginManager } from '../lib/plugins/manager'
+import type { ApiResponse, Plugin } from '../../types
 
 export default defineEventHandler(async (event) => {
   const user = requireRole(event, 'admin')

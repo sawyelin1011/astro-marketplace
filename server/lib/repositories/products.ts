@@ -1,6 +1,6 @@
 import type { DatabaseAdapter } from '../database/adapter'
 import { execute, queryAll, queryFirst } from '../database/helpers'
-import type { Product } from '../../types'
+import type { Product } from './types'
 
 type DbProduct = {
   id: number;

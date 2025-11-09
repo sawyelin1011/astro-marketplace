@@ -1,4 +1,4 @@
-import type { Plugin, PluginHook, PluginContext, PluginManifest } from '../../types'
+import type { Plugin, PluginHook, PluginContext, PluginManifest } from './types'
 import { createDatabase } from '../database/adapter'
 
 export interface PluginInstance {

@@ -1,5 +1,5 @@
-import { getIntegrationSettings } from '../../lib/repositories/integrations'
-import { createDatabase } from '../../lib/database/adapter'
+import { getIntegrationSettings } from '../lib/repositories/integrations'
+import { createDatabase } from '../lib/database/adapter'
 
 export default defineEventHandler(async (event) => {
   try {

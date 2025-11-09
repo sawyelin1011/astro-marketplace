@@ -1,5 +1,5 @@
-import { updateCategory } from '../../lib/repositories/categories'
-import { createDatabase } from '../../lib/database/adapter'
+import { updateCategory } from '../lib/repositories/categories'
+import { createDatabase } from '../lib/database/adapter'
 
 export default defineEventHandler(async (event) => {
   try {

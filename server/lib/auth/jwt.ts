@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken'
-import type { JWTPayload, User, UserRole } from '../../types'
+import type { JWTPayload, User, UserRole } from './types'
 
 const JWT_COOKIE_NAME = 'astro_jwt'
 const DEFAULT_JWT_EXPIRY = '7d'

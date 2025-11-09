@@ -1,6 +1,6 @@
 import { createDatabase } from '../lib/database/adapter'
 import { requireRole } from '../lib/auth/jwt'
-import type { Store } from '../../types'
+import type { Store } from '../types'
 
 export default defineEventHandler(async (event) => {
   const user = requireRole(event, 'admin')

@@ -1,4 +1,4 @@
-import { clearJWTCookie } from '../../lib/auth/jwt'
+import { clearJWTCookie } from '../lib/auth/jwt'
 
 export default defineEventHandler(async (event) => {
   try {

@@ -1,8 +1,8 @@
-import { findUserByEmail } from '../../lib/repositories/users'
-import { createDatabase } from '../../lib/database/adapter'
-import { generateJWT, setJWTCookie } from '../../lib/auth/jwt'
-import { verifyPassword } from '../../lib/auth/password'
-import type { User } from '../../../types'
+import { findUserByEmail } from '../lib/repositories/users'
+import { createDatabase } from '../lib/database/adapter'
+import { generateJWT, setJWTCookie } from '../lib/auth/jwt'
+import { verifyPassword } from '../lib/auth/password'
+import type { User } from '../../types
 
 export default defineEventHandler(async (event) => {
   try {

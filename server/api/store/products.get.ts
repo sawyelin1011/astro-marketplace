@@ -1,6 +1,6 @@
-import { createDatabase } from '../../lib/database/adapter'
-import { requireAuth, requireStoreAccess } from '../../lib/auth/jwt'
-import type { Product, ProductType, PaginatedResponse } from '../../../types'
+import { createDatabase } from '../lib/database/adapter'
+import { requireAuth, requireStoreAccess } from '../lib/auth/jwt'
+import type { Product, ProductType, PaginatedResponse } from '../../types'
 
 export default defineEventHandler(async (event) => {
   const user = requireAuth(event)

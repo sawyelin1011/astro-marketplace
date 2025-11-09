@@ -1,4 +1,4 @@
-import type { PluginContext, Order } from '../../../types'
+import type { PluginContext, Order } from './../types'
 
 export async function initialize(context: PluginContext): Promise<void> {
   console.log('[ExamplePaymentPlugin] Initializing with config:', context.config)

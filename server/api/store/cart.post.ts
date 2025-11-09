@@ -1,6 +1,6 @@
-import { createDatabase } from '../../lib/auth/jwt'
-import { requireAuth } from '../../lib/auth/jwt'
-import type { ApiResponse } from '../../../types'
+import { createDatabase } from '../lib/auth/jwt'
+import { requireAuth } from '../lib/auth/jwt'
+import type { ApiResponse } from '../../types
 
 export default defineEventHandler(async (event) => {
   const user = requireAuth(event)

@@ -1,5 +1,5 @@
-import { updatePages } from '../../lib/repositories/pages'
-import { createDatabase } from '../../lib/database/adapter'
+import { updatePages } from '../lib/repositories/pages'
+import { createDatabase } from '../lib/database/adapter'
 
 export default defineEventHandler(async (event) => {
   try {

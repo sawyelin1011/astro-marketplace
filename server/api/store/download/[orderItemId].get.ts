@@ -1,8 +1,8 @@
-import { createDatabase } from '../../lib/database/adapter'
-import { requireAuth } from '../../lib/auth/jwt'
-import { createR2Storage } from '../../lib/storage/r2'
-import { createDownloadLink, incrementDownloadCount } from '../../lib/storage/r2'
-import type { ApiResponse, DownloadLink } from '../../../types'
+import { createDatabase } from '../lib/database/adapter'
+import { requireAuth } from '../lib/auth/jwt'
+import { createR2Storage } from '../lib/storage/r2'
+import { createDownloadLink, incrementDownloadCount } from '../lib/storage/r2'
+import type { ApiResponse, DownloadLink } from '../../types
 
 export default defineEventHandler(async (event) => {
   const user = requireAuth(event)

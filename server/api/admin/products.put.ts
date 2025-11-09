@@ -1,6 +1,6 @@
-import { updateProduct } from '../../lib/repositories/products'
-import { createDatabase } from '../../lib/database/adapter'
-import type { Product, AffiliateLink } from '../../types'
+import { updateProduct } from '../lib/repositories/products'
+import { createDatabase } from '../lib/database/adapter'
+import type { Product, AffiliateLink } from '../types'
 
 const normalizeAffiliate = (data: any): AffiliateLink | undefined => {
   if (!data) return undefined;

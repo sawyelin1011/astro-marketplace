@@ -1,7 +1,7 @@
-import { createDatabase } from '../../lib/database/adapter'
-import { requireAuth } from '../../lib/auth/jwt'
-import { getPluginManager } from '../../lib/plugins/manager'
-import type { ApiResponse, Order } from '../../../types'
+import { createDatabase } from '../lib/database/adapter'
+import { requireAuth } from '../lib/auth/jwt'
+import { getPluginManager } from '../lib/plugins/manager'
+import type { ApiResponse, Order } from '../../types
 
 export default defineEventHandler(async (event) => {
   const user = requireAuth(event)

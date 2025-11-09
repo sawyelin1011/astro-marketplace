@@ -1,5 +1,5 @@
 import type { Storage } from 'unstorage'
-import type { SessionData } from '../../types'
+import type { SessionData } from './types'
 
 const SESSION_PREFIX = 'session:'
 const DEFAULT_TTL = 60 * 60 * 24 // 1 day

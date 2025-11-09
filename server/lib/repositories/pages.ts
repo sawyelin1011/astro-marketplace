@@ -1,6 +1,6 @@
 import type { DatabaseAdapter } from '../database/adapter'
 import { execute, queryFirst } from '../database/helpers'
-import type { PagesContent } from '../../types'
+import type { PagesContent } from './types'
 
 export async function getPages(db: DatabaseAdapter): Promise<PagesContent> {
   const row = await queryFirst<{

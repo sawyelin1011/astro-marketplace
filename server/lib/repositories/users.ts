@@ -1,6 +1,6 @@
 import type { DatabaseAdapter } from '../database/adapter'
 import { queryFirst, execute } from '../database/helpers'
-import type { UserRecord } from '../../types'
+import type { UserRecord } from './types'
 
 export async function findUserByEmail(db: DatabaseAdapter, email: string): Promise<UserRecord | null> {
   const stmt = db.prepare<UserRecord>(
