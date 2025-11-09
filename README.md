@@ -1,6 +1,10 @@
 # 🛍️ Astro Marketplace
 
-> Your independent, portable marketplace platform. Deploy anywhere, sell everywhere. 🌍
+> **Enhanced Multi-Store E-Commerce Platform** with Plugin System, JWT Authentication, and Advanced Product Management. Deploy anywhere, sell everywhere. 🌍
+
+**🎉 NEW RELEASE:** Now with multi-store support, plugin architecture, and comprehensive admin panel!
+
+[![Enhanced Features](https://img.shields.io/badge/Features-Multi--Store%20%7C%20Plugin%20System%20%7C%20JWT%20Auth-blue)](ENHANCED_FEATURES.md)
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-madebyaris%2Fastro--marketplace-blue?logo=github)](https://github.com/madebyaris/astro-marketplace)
 [![Deploy](https://img.shields.io/badge/Deploy-Ready-brightgreen)](#-quick-start)
@@ -43,6 +47,39 @@ This documentation will show you:
 3. 🚀 [Deployment](#-deployment) - 4 platform options
 4. 🎨 [Features](#-features) - What you can do
 5. 📚 [Documentation](#-documentation) - Deep dive guides
+
+## 🆕 What's New in Enhanced Version
+
+### 🏪 Multi-Store Management
+- **Store Creation**: Create and manage multiple stores from single admin
+- **Store Switching**: Easy navigation between stores
+- **Store-Specific Data**: Products, orders, and users scoped per store
+
+### 🔌 Plugin System
+- **Auto-Discovery**: Plugins automatically loaded from `/server/plugins`
+- **Event Hooks**: `order:created`, `payment:success`, `product:added`
+- **Plugin Management**: Enable/disable plugins via admin panel
+- **Dynamic Configuration**: Runtime plugin configuration
+
+### 🔐 JWT Authentication & Roles
+- **Role-Based Access**: `admin`, `store_owner`, `customer`, `reseller`
+- **Secure Tokens**: JWT with configurable expiry
+- **Granular Permissions**: Store-level and feature-level access control
+
+### 📦 Advanced Product Types
+- **Digital Downloads**: R2 integration with signed URLs
+- **Activation Codes**: Software license delivery
+- **Game Accounts**: Pre-configured gaming accounts
+- **Game Coins**: Virtual currency packages
+- **GSM Services**: Mobile top-up services
+
+### 🎛️ Enhanced Admin Panel
+- **Modern UI**: Responsive, mobile-first design
+- **Dashboard**: Analytics and quick stats
+- **CRUD Operations**: Complete management interface
+- **Real-time Updates**: Live data synchronization
+
+📖 **[View Full Enhanced Features Documentation →](ENHANCED_FEATURES.md)**
 
 ## 💥 The Impact
 

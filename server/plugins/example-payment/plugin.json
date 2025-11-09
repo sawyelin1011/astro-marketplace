@@ -1,0 +1,30 @@
+{
+  "name": "example-payment-plugin",
+  "version": "1.0.0",
+  "description": "Example payment plugin for demonstration",
+  "author": "Astro Marketplace",
+  "main": "index.ts",
+  "hooks": [
+    "order:created",
+    "payment:success",
+    "payment:failed"
+  ],
+  "config": {
+    "apiKey": {
+      "type": "string",
+      "required": true,
+      "label": "API Key"
+    },
+    "webhookUrl": {
+      "type": "url",
+      "required": false,
+      "label": "Webhook URL"
+    },
+    "feePercentage": {
+      "type": "number",
+      "default": 2.9,
+      "label": "Processing Fee (%)"
+    }
+  },
+  "dependencies": []
+}
