@@ -1,6 +1,6 @@
 import type { DatabaseAdapter } from '../database/adapter'
 import { execute, queryAll, queryFirst } from '../database/helpers'
-import type { Category } from '../../types'
+import type { Category } from './types'
 
 export async function listCategories(db: DatabaseAdapter): Promise<Category[]> {
   const { rows } = await queryAll<Category>(db, `

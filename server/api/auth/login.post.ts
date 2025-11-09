@@ -1,8 +1,8 @@
-import { findUserByEmail } from '../../lib/repositories/users'
-import { createSessionStore } from '../../lib/session/store'
-import { createDatabase } from '../../lib/database/adapter'
-
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 7 // 7 days
+import { findUserByEmail } from '../lib/repositories/users'
+import { createDatabase } from '../lib/database/adapter'
+import { generateJWT, setJWTCookie } from '../lib/auth/jwt'
+import { verifyPassword } from '../lib/auth/password'
+import type { User } from '../../types
 
 export default defineEventHandler(async (event) => {
   try {
@@ -17,36 +17,48 @@ export default defineEventHandler(async (event) => {
     }
 
     const db = createDatabase()
-    const sessionStore = createSessionStore()
 
-    const user = await findUserByEmail(db, email)
-    if (!user || !user.password_hash || !verifyPassword(password, user.password_hash)) {
+    const userRecord = await findUserByEmail(db, email)
+    if (!userRecord || !userRecord.password_hash || !verifyPassword(password, userRecord.password_hash)) {
       // Add delay to prevent timing attacks
       await new Promise(resolve => setTimeout(resolve, 300))
       throw createError({
         statusCode: 401,
-        statusMessage: 'Email atau password salah'
+        statusMessage: 'Invalid email or password'
       })
     }
 
-    const session = await sessionStore.createSession(user.id, COOKIE_MAX_AGE)
-    const cookie = createSessionCookie(session.id, COOKIE_MAX_AGE)
+    // Update last login
+    await db
+      .prepare('UPDATE users SET last_login = ? WHERE id = ?')
+      .bind(Math.floor(Date.now() / 1000), userRecord.id)
+      .run()
 
-    setCookie(event, 'astro_session', session.id, {
-      maxAge: COOKIE_MAX_AGE,
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/'
-    })
+    // Transform to User type
+    const user: User = {
+      id: userRecord.id,
+      email: userRecord.email,
+      role: userRecord.role,
+      firstName: userRecord.first_name,
+      lastName: userRecord.last_name,
+      phone: userRecord.phone,
+      avatarUrl: userRecord.avatar_url,
+      emailVerified: !!userRecord.email_verified,
+      storeId: userRecord.store_id,
+      lastLogin: Math.floor(Date.now() / 1000),
+      isAdmin: !!userRecord.is_admin
+    }
+
+    // Generate JWT token
+    const token = generateJWT(user)
+    
+    // Set JWT cookie
+    setJWTCookie(event, token)
 
     return {
-      ok: true,
-      user: {
-        id: user.id,
-        email: user.email,
-        isAdmin: !!user.is_admin
-      }
+      success: true,
+      user,
+      token
     }
   } catch (error) {
     console.error('[auth/login] error', error)

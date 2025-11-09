@@ -1,6 +1,6 @@
 import type { DatabaseAdapter } from '../database/adapter'
 import { execute, queryFirst } from '../database/helpers'
-import type { Settings } from '../../types'
+import type { Settings } from './types'
 
 export async function getSettings(db: DatabaseAdapter): Promise<Settings> {
   const row = await queryFirst<{

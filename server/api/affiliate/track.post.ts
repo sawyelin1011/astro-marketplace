@@ -1,5 +1,5 @@
-import { createDatabase } from '../../lib/database/adapter'
-import { execute } from '../../lib/database/helpers'
+import { createDatabase } from '../lib/database/adapter'
+import { execute } from '../lib/database/helpers'
 
 export default defineEventHandler(async (event) => {
   try {

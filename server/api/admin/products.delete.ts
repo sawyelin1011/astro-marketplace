@@ -1,5 +1,5 @@
-import { deleteProduct } from '../../lib/repositories/products'
-import { createDatabase } from '../../lib/database/adapter'
+import { deleteProduct } from '../lib/repositories/products'
+import { createDatabase } from '../lib/database/adapter'
 
 export default defineEventHandler(async (event) => {
   try {

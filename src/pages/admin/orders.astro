@@ -1,0 +1,8 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro'
+import OrdersManager from '../../components/admin/OrdersManager'
+---
+
+<AdminLayout title="Orders Management">
+  <OrdersManager client:load />
+</AdminLayout>
