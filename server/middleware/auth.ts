@@ -1,5 +1,8 @@
 import { findUserById } from '../lib/repositories/users'
 import type { User } from '../types'
+import { defineEventHandler, getCookie, sendRedirect } from 'h3'
+import { createSessionStore } from '../lib/session/store'
+import { createDatabase } from '../lib/database/adapter'
 
 const SESSION_COOKIE = 'astro_session'
 

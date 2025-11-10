@@ -1,5 +1,6 @@
 import { updateIntegrationSettings } from '../../lib/repositories/integrations'
 import { createDatabase } from '../../lib/database/adapter'
+import { defineEventHandler, readBody, createError } from 'h3'
 
 export default defineEventHandler(async (event) => {
   try {

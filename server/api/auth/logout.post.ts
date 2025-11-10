@@ -1,4 +1,5 @@
 import { createSessionStore } from '../../lib/session/store'
+import { defineEventHandler, getCookie, deleteCookie, createError } from 'h3'
 
 const SESSION_COOKIE = 'astro_session'
 

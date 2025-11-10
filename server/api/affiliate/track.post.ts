@@ -1,5 +1,6 @@
 import { createDatabase } from '../../lib/database/adapter'
 import { execute } from '../../lib/database/helpers'
+import { defineEventHandler, readBody, createError, getHeader } from 'h3'
 
 export default defineEventHandler(async (event) => {
   try {
@@ -40,7 +41,7 @@ export default defineEventHandler(async (event) => {
   } catch (error) {
     console.error('Error tracking affiliate click:', error)
     
-    if (error.statusCode) {
+    if (error && typeof error === 'object' && 'statusCode' in error) {
       throw error
     }
     

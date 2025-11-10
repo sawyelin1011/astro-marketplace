@@ -1,6 +1,8 @@
 import { findUserByEmail } from '../../lib/repositories/users'
 import { createSessionStore } from '../../lib/session/store'
 import { createDatabase } from '../../lib/database/adapter'
+import { defineEventHandler, readBody, createError, setCookie } from 'h3'
+import { verifyPassword, createSessionCookie } from '../../utils/auth'
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 7 // 7 days
 
@@ -30,7 +32,6 @@ export default defineEventHandler(async (event) => {
     }
 
     const session = await sessionStore.createSession(user.id, COOKIE_MAX_AGE)
-    const cookie = createSessionCookie(session.id, COOKIE_MAX_AGE)
 
     setCookie(event, 'astro_session', session.id, {
       maxAge: COOKIE_MAX_AGE,
@@ -51,7 +52,7 @@ export default defineEventHandler(async (event) => {
   } catch (error) {
     console.error('[auth/login] error', error)
     
-    if (error.statusCode) {
+    if (error && typeof error === 'object' && 'statusCode' in error) {
       throw error
     }
     
