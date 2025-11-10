@@ -1,5 +1,6 @@
 import { createDatabase } from '../../lib/database/adapter'
 import { queryAll, queryFirst } from '../../lib/database/helpers'
+import { defineEventHandler, getQuery, createError } from 'h3'
 
 export default defineEventHandler(async (event) => {
   try {

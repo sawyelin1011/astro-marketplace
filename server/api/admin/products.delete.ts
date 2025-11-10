@@ -1,5 +1,6 @@
 import { deleteProduct } from '../../lib/repositories/products'
 import { createDatabase } from '../../lib/database/adapter'
+import { defineEventHandler, readBody, createError } from 'h3'
 
 export default defineEventHandler(async (event) => {
   try {
@@ -19,7 +20,7 @@ export default defineEventHandler(async (event) => {
   } catch (error) {
     console.error('[api/admin/products] error', error)
     
-    if (error.statusCode) {
+    if (error && typeof error === 'object' && 'statusCode' in error) {
       throw error
     }
     

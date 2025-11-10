@@ -13,4 +13,3 @@ export default function AddToCartIsland({ product }: Props) {
   );
 }
 
-

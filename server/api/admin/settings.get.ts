@@ -1,7 +1,8 @@
 import { getSettings } from '../../lib/repositories/settings'
 import { createDatabase } from '../../lib/database/adapter'
+import { defineEventHandler, createError } from 'h3'
 
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async (_event) => {
   try {
     const db = createDatabase()
     const settings = await getSettings(db)

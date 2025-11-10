@@ -4,4 +4,3 @@ export type KVNamespaceStub = {
   delete: (key: string) => Promise<void>;
 };
 
-

@@ -1,5 +1,6 @@
 import { listProducts } from '../../lib/repositories/products'
 import { createDatabase } from '../../lib/database/adapter'
+import { defineEventHandler } from 'h3'
 // Mock data fallback
 const mockProducts = [
   {
@@ -15,7 +16,7 @@ const mockProducts = [
   }
 ]
 
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async (_event) => {
   try {
     const db = createDatabase()
     const products = await listProducts(db)

@@ -177,4 +177,3 @@ export function updateConfig(update: Partial<{ smtp: SmtpConfig; s3: S3Config }>
   return { smtp: s.smtp, s3: s.s3 };
 }
 
-

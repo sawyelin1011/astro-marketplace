@@ -44,7 +44,7 @@ export default defineNitroConfig({
   // Preset-specific configurations
   cloudflare: {
     // Cloudflare Workers specific settings
-    compatibilityDate: '2024-01-01'
+    // Note: compatibilityDate is set at the root level
   },
 
   // Development settings

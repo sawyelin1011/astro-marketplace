@@ -1,4 +1,5 @@
 import { createClient } from '@libsql/client'
+import { useRuntimeConfig } from 'nitropack/runtime'
 
 export interface DatabaseAdapter {
   prepare<T = unknown>(query: string): PreparedStatement<T>

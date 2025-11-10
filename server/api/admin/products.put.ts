@@ -1,6 +1,7 @@
 import { updateProduct } from '../../lib/repositories/products'
 import { createDatabase } from '../../lib/database/adapter'
 import type { Product, AffiliateLink } from '../../types'
+import { defineEventHandler, readBody, createError } from 'h3'
 
 const normalizeAffiliate = (data: any): AffiliateLink | undefined => {
   if (!data) return undefined;
@@ -72,7 +73,7 @@ export default defineEventHandler(async (event) => {
   } catch (error) {
     console.error('[api/admin/products] error', error)
     
-    if (error.statusCode) {
+    if (error && typeof error === 'object' && 'statusCode' in error) {
       throw error
     }
     
